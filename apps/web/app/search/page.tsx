@@ -76,25 +76,25 @@ export default function SearchPage() {
       {/* ================================================== */}
 
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="group flex min-w-0 items-center gap-3"
           >
             <img
               src="/images/logo.png"
               alt="NoticeFinder"
-              className="h-10 w-10 object-contain transition duration-200 group-hover:scale-105"
+              className="h-10 w-10 shrink-0 object-contain transition duration-200 group-hover:scale-105"
             />
 
-            <span className="text-[19px] font-bold tracking-tight text-slate-950">
+            <span className="truncate text-[19px] font-bold tracking-tight text-slate-950">
               Notice<span className="text-blue-600">Finder</span>
             </span>
           </Link>
 
           <Link
             href="/"
-            className="text-sm font-medium text-slate-500 transition hover:text-blue-600"
+            className="shrink-0 text-xs font-medium text-slate-500 transition hover:text-blue-600 sm:text-sm"
           >
             ← Retour à l'accueil
           </Link>
@@ -106,12 +106,12 @@ export default function SearchPage() {
       {/* ================================================== */}
 
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-6 md:py-20">
+        <div className="mx-auto max-w-4xl px-5 py-14 text-center sm:px-6 sm:py-16 md:py-20">
           <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
             Recherche
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold tracking-[-0.04em] text-slate-950 sm:text-5xl">
+          <h1 className="mt-6 text-3xl font-bold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
             Quelle notice recherchez-vous ?
           </h1>
 
@@ -122,7 +122,7 @@ export default function SearchPage() {
 
           {/* Search input */}
           <div className="mx-auto mt-9 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/50 transition focus-within:border-blue-300 focus-within:shadow-blue-100">
-            <div className="flex min-h-[58px] items-center gap-3 px-4">
+            <div className="flex min-h-[58px] items-center gap-2 px-3 sm:gap-3 sm:px-4">
               {/* Search icon */}
               <svg
                 viewBox="0 0 24 24"
@@ -153,7 +153,7 @@ export default function SearchPage() {
                   updateSearch(event.target.value)
                 }
                 placeholder="Ex. MALM, IKEA, 802.145.68..."
-                className="h-14 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
+                className="h-14 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 sm:text-base"
                 autoFocus
               />
 
@@ -162,7 +162,7 @@ export default function SearchPage() {
                 <button
                   type="button"
                   onClick={clearSearch}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                   aria-label="Effacer la recherche"
                 >
                   ×
@@ -197,22 +197,22 @@ export default function SearchPage() {
       {/* RESULTS */}
       {/* ================================================== */}
 
-      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
         {/* Results header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
               {query ? "Résultats de recherche" : "Catalogue"}
             </p>
 
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+            <h2 className="mt-2 break-words text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
               {query
                 ? `Résultats pour « ${search} »`
                 : "Notices disponibles"}
             </h2>
           </div>
 
-          <p className="text-sm text-slate-400">
+          <p className="shrink-0 text-sm text-slate-400">
             {filteredProducts.length}{" "}
             {filteredProducts.length > 1
               ? "notices trouvées"
@@ -225,7 +225,7 @@ export default function SearchPage() {
         {/* ================================================== */}
 
         {filteredProducts.length === 0 && (
-          <div className="mt-10 rounded-[2rem] border border-slate-200 bg-white px-6 py-20 text-center shadow-sm">
+          <div className="mt-10 rounded-[2rem] border border-slate-200 bg-white px-5 py-16 text-center shadow-sm sm:px-6 sm:py-20">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-2xl">
               🔎
             </div>
@@ -284,7 +284,7 @@ export default function SearchPage() {
                 </div>
 
                 {/* Product content */}
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   {/* Brand */}
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-600">
                     {product.brand}
@@ -302,14 +302,14 @@ export default function SearchPage() {
 
                   {/* Bottom section */}
                   <div className="mt-auto pt-6">
-                    <div className="flex items-center justify-between border-t border-slate-100 pt-5">
+                    <div className="flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
                       {/* Reference */}
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
                           Référence
                         </p>
 
-                        <p className="mt-1 font-mono text-[11px] font-medium text-slate-500">
+                        <p className="mt-1 truncate font-mono text-[11px] font-medium text-slate-500">
                           {product.reference}
                         </p>
                       </div>
@@ -317,7 +317,7 @@ export default function SearchPage() {
                       {/* Product button */}
                       <Link
                         href={`/products/${product.id}`}
-                        className="group/button flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-600 transition duration-200 hover:bg-blue-600 hover:text-white"
+                        className="group/button flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-600 transition duration-200 hover:bg-blue-600 hover:text-white sm:w-auto"
                       >
                         Voir la notice
 
